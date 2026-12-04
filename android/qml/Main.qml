@@ -159,11 +159,6 @@ ApplicationWindow {
                             Layout.fillWidth: true
                         }
 
-                        Label {
-                            text: backend.credentialBackendText
-                            color: window.muted
-                            font.pixelSize: 12
-                        }
                     }
 
                     Label {

@@ -100,6 +100,7 @@ signals:
 
 private slots:
     void handleBackgroundServiceTick();
+    void handleBackgroundServiceTimeout();
     void finishGatewayProbe();
     void finishUpdateCheck();
     void finishUpdateDownload();

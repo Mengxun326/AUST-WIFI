@@ -1,6 +1,8 @@
 QT += core gui network qml quick quickcontrols2
 
 CONFIG += c++17
+CONFIG -= qml_debug qml_debugger
+CONFIG(release, debug|release): DEFINES += QT_NO_DEBUG_OUTPUT QT_NO_INFO_OUTPUT
 
 TARGET = AUST_WIFI_ANDROID
 TEMPLATE = app
@@ -33,8 +35,8 @@ android {
 }
 
 ANDROID_PACKAGE_SOURCE_DIR = $$PWD/android
-ANDROID_VERSION_CODE = 18
-ANDROID_VERSION_NAME = 1.1.1
+ANDROID_VERSION_CODE = 19
+ANDROID_VERSION_NAME = 1.1.2
 
 OTHER_FILES += \
     android/AndroidManifest.xml \

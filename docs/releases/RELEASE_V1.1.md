@@ -2,7 +2,7 @@
 
 **发布日期**: 2025年1月  
 **版本号**: v1.1.0  
-**开发者**: 信息安全23-1 王智杰  
+**开发者**: Mengxun
 **重大特性**: 新增教师用户支持
 
 ---
@@ -267,8 +267,8 @@ void WiFiManager::sendTeacherLoginRequestQt(const QString &user, const QString &
 ## 📞 技术支持升级
 
 ### 🆕 **专门支持渠道**
-- **📧 邮箱**: Meng__xun@163.com
-- **💬 开发者QQ**: 3209697935
+- **📧 邮箱**: https://github.com/Mengxun326/AUST-WIFI/issues
+- **💬 开发者QQ**: 项目 Issues
 - **🌐 个人博客**: https://www.meng-xun.top
 - **🐛 问题反馈**: [GitHub Issues](https://github.com/Mengxun326/AUST-WIFI/issues)
 
@@ -340,7 +340,7 @@ AUST WiFi 自动重连工具 V1.1 的发布，标志着我们从服务部分用�
 
 **感谢全体师生的支持与信任！**
 
-*Copyright © 2025 王智杰. All rights reserved.*
+*Copyright © 2025 Mengxun. All rights reserved.*
 
 </div>
 
@@ -349,4 +349,4 @@ AUST WiFi 自动重连工具 V1.1 的发布，标志着我们从服务部分用�
 **发布时间**: 2025年1月  
 **文档版本**: v1.1  
 **重大更新**: 教师用户支持  
-**下次更新**: 持续优化中 
+**下次更新**: 持续优化中

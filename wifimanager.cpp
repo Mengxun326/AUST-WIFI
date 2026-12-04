@@ -426,6 +426,7 @@ QString WiFiManager::connectionStateText() const
     return "未知";
 }
 
+#ifdef AUST_WIFI_DEVELOPER_TOOLS
 QString WiFiManager::diagnosticReport()
 {
     QString report;
@@ -453,6 +454,8 @@ QString WiFiManager::diagnosticReport()
     out << "\n说明: 诊断报告不会包含账号密码。\n";
     return report;
 }
+
+#endif
 
 void WiFiManager::checkInternetConnection()
 {

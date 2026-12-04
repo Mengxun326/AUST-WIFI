@@ -298,6 +298,8 @@ if ($Unsigned) {
     Remove-Item -LiteralPath $alignedApkPath -Force
 }
 
+$aapt2 = Resolve-AndroidBuildTool -CommandName 'aapt2.exe'
+& (Join-Path $PSScriptRoot 'audit-release.ps1') -ApkPath $releaseApkPath -Aapt2Path $aapt2
 $hash = (Get-FileHash -Algorithm SHA256 $releaseApkPath).Hash.ToLowerInvariant()
 $size = (Get-Item $releaseApkPath).Length
 $baseUrl = $UpdateBaseUrl.TrimEnd("/")

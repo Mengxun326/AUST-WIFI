@@ -6,7 +6,7 @@
 
 **版本**: v2.0.0  
 **支持平台**: Linux (Ubuntu, Debian, Fedora, Arch Linux等)  
-**开发者**: 信息安全23-1 王智杰
+**开发者**: Mengxun
 
 ---
 
@@ -153,7 +153,7 @@ cd build
 首次运行时会自动弹出配置对话框，需要配置：
 
 **学生配置**：
-- 学号：完整学号（如：2023305123）
+- 学号：完整学号（如：示例学号）
 - 密码：校园网登录密码
 - 运营商：电信(aust) / 联通(unicom) / 移动(cmcc)
 
@@ -387,8 +387,8 @@ win32 {
 - **问题反馈**: https://github.com/Mengxun326/AUST-WIFI/issues
 - **Qt文档**: https://doc.qt.io/qt-6/
 - **开发者联系**: 
-  - 邮箱: Meng__xun@163.com
-  - QQ: 3209697935
+  - 邮箱: https://github.com/Mengxun326/AUST-WIFI/issues
+  - QQ: 项目 Issues
 
 ---
 

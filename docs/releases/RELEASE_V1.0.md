@@ -2,7 +2,7 @@
 
 **发布日期**: 2025年1月  
 **版本号**: v1.0.0  
-**开发者**: 信息安全23-1 王智杰  
+**开发者**: Mengxun
 
 ---
 
@@ -113,7 +113,7 @@ AUST_WIFI.exe
 ```
 
 ### ⚙️ 首次配置
-1. **学号**: 输入完整学号（如：2023305123）
+1. **学号**: 输入完整学号（如：示例学号）
 2. **密码**: 输入校园网登录密码
 3. **运营商**: 根据套餐选择对应运营商
 4. **开机自启**: 建议勾选此选项
@@ -224,13 +224,13 @@ AUST_WIFI.exe
 ## 📞 联系我们
 
 ### 👨‍💻 开发者信息
-- **姓名**: 王智杰
-- **专业**: 安徽理工大学 信息安全23-1班
+- **姓名**: Mengxun
+- **专业**: AUST WiFi 项目
 - **角色**: 项目创始人、主要开发者
 
 ### 📧 联系方式
-- **📧 邮箱**: [Meng__xun@163.com](mailto:Meng__xun@163.com)
-- **💬 QQ**: 3209697935
+- **📧 邮箱**: [https://github.com/Mengxun326/AUST-WIFI/issues](https://github.com/Mengxun326/AUST-WIFI/issues)
+- **💬 QQ**: 项目 Issues
 - **🌐 个人博客**: [https://www.meng-xun.top](https://www.meng-xun.top)
 - **🐛 问题反馈**: [GitHub Issues](https://github.com/Mengxun326/AUST-WIFI/issues)
 
@@ -247,7 +247,7 @@ AUST_WIFI.exe
 
 ### 🏫 特别感谢
 - **安徽理工大学** - 提供良好的学习研究环境
-- **信息安全23-1班** - 同学们的测试反馈和建议
+- **项目维护者班** - 同学们的测试反馈和建议
 - **网络信息中心** - 校园网技术支持和配合
 
 ### 🛠️ 技术致谢
@@ -314,7 +314,7 @@ AUST WiFi 自动重连工具 V1.0 的发布，标志着我们在改善校园网�
 
 **感谢您的关注和支持！**
 
-*Copyright © 2025 王智杰. All rights reserved.*
+*Copyright © 2025 Mengxun. All rights reserved.*
 
 </div>
 
@@ -322,4 +322,4 @@ AUST WiFi 自动重连工具 V1.0 的发布，标志着我们在改善校园网�
 
 **发布时间**: 2025年1月  
 **文档版本**: v1.0  
-**更新日志**: [查看完整更新记录](https://github.com/Mengxun326/AUST-WIFI/releases) 
+**更新日志**: [查看完整更新记录](https://github.com/Mengxun326/AUST-WIFI/releases)

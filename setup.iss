@@ -5,10 +5,10 @@
 #define MyAppName "AUST WiFi 自动重连工具"
 #endif
 #ifndef MyAppVersion
-#define MyAppVersion "4.2.1"
+#define MyAppVersion "4.2.2"
 #endif
 #ifndef MyAppPublisher
-#define MyAppPublisher "王智杰"
+#define MyAppPublisher "Mengxun"
 #endif
 #ifndef MyAppURL
 #define MyAppURL "https://meng-xun.top"

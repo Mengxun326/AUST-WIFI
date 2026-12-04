@@ -87,7 +87,9 @@ public:
     bool isTimerActive() const;     // 检查定时器是否活动
     ConnectionState connectionState() const;
     QString connectionStateText() const;
+#ifdef AUST_WIFI_DEVELOPER_TOOLS
     QString diagnosticReport();
+#endif
 
 signals:
     void connectionStatusChanged(bool connected);

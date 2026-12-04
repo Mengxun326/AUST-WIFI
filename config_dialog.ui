@@ -446,7 +446,7 @@ QFrame#divider {
              <item row="0" column="1">
               <widget class="QLineEdit" name="studentUserEdit">
                <property name="placeholderText">
-                <string>请输入完整学号（如：2023305123）</string>
+                <string>请输入完整学号</string>
                </property>
               </widget>
              </item>

@@ -171,7 +171,8 @@ if (-not $NoAndroidOpenSsl) {
     Write-Warning "Android OpenSSL packaging is disabled. HTTPS requests may fail on device."
 }
 
-Invoke-Logged $qmake @($projectFile) $buildDir
+$qmakeConfig = if ($BuildType -eq "Release") { "CONFIG+=release" } else { "CONFIG+=debug" }
+Invoke-Logged $qmake @($projectFile, $qmakeConfig, "CONFIG-=qml_debug", "CONFIG-=qml_debugger") $buildDir
 Invoke-Logged $make @("apk_install_target") $buildDir
 Invoke-Logged $androidDeployQt @(
     "--input", $deploymentSettings,
@@ -197,6 +198,13 @@ if (Test-Path $gradleProperties) {
     Set-Content -Encoding ASCII -Path $gradleProperties -Value $content
 }
 
+if ($BuildType -eq "Release") {
+    $gradleFile = Join-Path $androidBuildDir "build.gradle"
+    $gradleText = Get-Content -LiteralPath $gradleFile -Raw
+    if ($gradleText -notmatch "apply from: 'release.gradle'") {
+        Add-Content -LiteralPath $gradleFile -Encoding UTF8 -Value "`napply from: 'release.gradle'"
+    }
+}
 Invoke-Logged (Join-Path $androidBuildDir "gradlew.bat") @("--no-daemon", $gradleTask) $androidBuildDir
 
 if (-not (Test-Path $gradleApk)) {

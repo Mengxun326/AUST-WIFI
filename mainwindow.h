@@ -37,7 +37,9 @@ private slots:
     void onTrayIconActivated(QSystemTrayIcon::ActivationReason reason);
     void onShowConfig();
     void onToggleAutoReconnect();
+#ifdef AUST_WIFI_DEVELOPER_TOOLS
     void onCopyDiagnostics();
+#endif
     void onQuit();
     void onConnectionStatusChanged(bool connected);
     void onLoginResult(bool success, const QString &message);
@@ -67,7 +69,9 @@ private:
     QMenu *m_trayMenu;
     QAction *m_showConfigAction;
     QAction *m_checkUpdateAction;
+#ifdef AUST_WIFI_DEVELOPER_TOOLS
     QAction *m_diagnosticsAction;
+#endif
     QAction *m_startAction;
     QAction *m_stopAction;
     QAction *m_quitAction;

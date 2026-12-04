@@ -1,6 +1,6 @@
 AUST WiFi 自动重连工具 软件许可协议
 
-版权所有 (C) 2025 安徽理工大学信息安全23-1班 王智杰
+版权所有 (C) 2025 Mengxun
 ===============================================
 
 软件使用许可协议
@@ -48,8 +48,8 @@ AUST WiFi 自动重连工具 软件许可协议
 六、技术支持
 1. 本软件提供开源社区技术支持
 2. 问题反馈：https://github.com/Mengxun326/AUST-WIFI/issues
-3. 邮件联系：Meng__xun@163.com
-4. 开发者QQ：3209697935
+3. 邮件联系：https://github.com/Mengxun326/AUST-WIFI/issues
+4. 项目主页：https://github.com/Mengxun326/AUST-WIFI
 5. 个人博客：https://www.meng-xun.top
 
 七、协议变更
@@ -65,8 +65,8 @@ AUST WiFi 自动重连工具 软件许可协议
 
 ===============================================
 AUST WiFi 自动重连工具 v3.0.0
-开发者：安徽理工大学信息安全23-1班 王智杰
+开发者：Mengxun
 GitHub：https://github.com/Mengxun326/AUST-WIFI
 个人博客：https://www.meng-xun.top
-联系方式：QQ 3209697935，邮箱 Meng__xun@163.com
+问题反馈：https://github.com/Mengxun326/AUST-WIFI/issues
 最后更新：2025年12月

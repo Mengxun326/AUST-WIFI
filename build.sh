@@ -2,7 +2,7 @@
 
 # AUST WiFi 自动重连工具 - Linux编译脚本
 # 版本: v2.0.0
-# 开发者: 信息安全23-1 王智杰
+# 开发者: Mengxun
 
 set -e  # 遇到错误立即退出
 
@@ -274,8 +274,8 @@ else
     echo "3. 📚 获取帮助:"
     echo "    • 查看 README.md 中的故障排除部分"
     echo "    • 访问 GitHub Issues: github.com/Mengxun326/AUST-WIFI/issues"
-    echo "    • 邮件联系开发者: Meng__xun@163.com"
-    echo "    • 开发者QQ: 3209697935"
+    echo "    • 邮件联系开发者: https://github.com/Mengxun326/AUST-WIFI/issues"
+    echo "    • 开发者QQ: 项目 Issues"
     echo ""
     exit 1
 fi
@@ -288,7 +288,7 @@ echo "🙏 感谢使用 AUST WiFi 自动重连工具！"
 echo "    让校园网连接更智能、更便捷！"
 echo "    现在支持Linux平台！"
 echo ""
-echo "开发者: 信息安全23-1 王智杰"
+echo "开发者: Mengxun"
 echo "版本: v2.0.0 (新增Linux平台支持)"
 echo "========================================================"
 echo ""

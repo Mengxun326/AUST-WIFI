@@ -2,7 +2,7 @@
 
 **安徽理工大学校园网自动重连工具** - 基于 Qt6/C++ 开发的智能网络管理软件
 
-*开发者：信息安全23-1 王智杰*
+*开发者：Mengxun*
 
 [![Version](https://img.shields.io/badge/Version-v4.1.0-brightgreen.svg)](https://github.com/Mengxun326/AUST-WIFI/releases)
 [![License](https://img.shields.io/badge/License-Custom-blue.svg)](./LICENSE)
@@ -164,7 +164,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\build_android_apk.ps1
    ```
    用户类型：选择"学生"或"教师"
    学号/工号：
-     - 学生：输入完整学号 (例如：2023305123)
+     - 学生：输入完整学号 (例如：示例学号)
      - 教师：输入工号 (例如：2023001)
    密码：输入校园网登录密码
    运营商：仅学生需要选择，教师自动使用学校服务器
@@ -462,10 +462,10 @@ git push origin v4.1.0
 
 ### 🐛 问题反馈
 - **GitHub Issues**: [提交问题](https://github.com/Mengxun326/AUST-WIFI/issues)
-- **邮件联系**: [发送邮件](mailto:Meng__xun@163.com)
+- **邮件联系**: [发送邮件](https://github.com/Mengxun326/AUST-WIFI/issues)
 
 ### 💬 交流讨论
-- **开发者QQ**: 3209697935
+- **开发者QQ**: 项目 Issues
 - **个人博客**: [https://www.meng-xun.top](https://www.meng-xun.top)
 - **技术交流**: 欢迎通过以上方式联系
 
@@ -486,6 +486,6 @@ git push origin v4.1.0
 
 如果这个项目对您有帮助，请考虑给它一个 ⭐ Star！
 
-*Copyright © 2025 信息安全23-1 王智杰. All rights reserved.*
+*Copyright © 2025 Mengxun. All rights reserved.*
 
 </div>

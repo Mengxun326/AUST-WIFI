@@ -190,6 +190,13 @@ Java_top_mengxun_austwifi_AustWifiForegroundService_nativeGuardTick(JNIEnv *, jc
 
     QMetaObject::invokeMethod(backend, "handleBackgroundServiceTick", Qt::QueuedConnection);
 }
+
+extern "C" JNIEXPORT void JNICALL
+Java_top_mengxun_austwifi_AustWifiForegroundService_nativeGuardTimedOut(JNIEnv *, jclass)
+{
+    MobileBackend *backend = s_mobileBackend.load(std::memory_order_acquire);
+    if (backend) QMetaObject::invokeMethod(backend, "handleBackgroundServiceTimeout", Qt::QueuedConnection);
+}
 #endif
 
 MobileBackend::MobileBackend(QObject *parent)
@@ -492,6 +499,11 @@ void MobileBackend::login()
 
 void MobileBackend::startLogin(bool automatic)
 {
+    if (m_updateBusy) {
+        setStatusText(QStringLiteral("正在检查或下载更新，请稍后登录"));
+        if (automatic && m_autoLoginOnLaunch) m_autoLoginTimer.start(2000);
+        return;
+    }
     if (m_busy) {
         setStatusText(QStringLiteral("登录请求正在进行，请稍后"));
         return;
@@ -1133,6 +1145,16 @@ void MobileBackend::finishUpdateDownload()
     installDownloadedUpdate();
 }
 
+void MobileBackend::handleBackgroundServiceTimeout()
+{
+    m_backgroundServiceEnabled = false;
+    m_settings.setValue("backgroundService/enabled", false);
+    m_settings.sync();
+    updateNetworkRefreshTimer();
+    setBackgroundServiceStatusText(QStringLiteral("系统已暂停后台守护，请打开应用重新启用"));
+    emit serviceStateChanged();
+}
+
 void MobileBackend::handleBackgroundServiceTick()
 {
     if (!m_backgroundServiceEnabled) {
@@ -1403,7 +1425,7 @@ void MobileBackend::releaseGatewayProbeWifiNetworkBinding()
 
 void MobileBackend::startGatewayProbe()
 {
-    if (m_gatewayProbeReply || !m_wifiConnected) {
+    if (m_gatewayProbeReply || !m_wifiConnected || m_updateBusy) {
         return;
     }
 

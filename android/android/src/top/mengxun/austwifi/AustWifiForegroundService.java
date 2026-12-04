@@ -141,6 +141,18 @@ public final class AustWifiForegroundService extends Service {
     }
 
     @Override
+    public void onTimeout(int startId, int foregroundServiceType) {
+        stopGuardLoop();
+        try {
+            nativeGuardTimedOut();
+        } catch (UnsatisfiedLinkError ignored) {
+            // The system must still be able to stop a service without a Qt runtime.
+        }
+        stopForeground(STOP_FOREGROUND_REMOVE);
+        stopSelf();
+    }
+
+    @Override
     public IBinder onBind(Intent intent) {
         return null;
     }
@@ -217,4 +229,5 @@ public final class AustWifiForegroundService extends Service {
     }
 
     private static native void nativeGuardTick();
+    private static native void nativeGuardTimedOut();
 }

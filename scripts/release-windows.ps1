@@ -208,6 +208,11 @@ if ($Clean) {
     }
 }
 
+# Always recreate generated deployment output so old tools cannot enter an installer.
+if (Test-Path -LiteralPath $distDir) {
+    Assert-ChildPath -Root $repoRoot -Path $distDir
+    Remove-Item -LiteralPath $distDir -Recurse -Force
+}
 New-Item -ItemType Directory -Force -Path $buildDir, $distDir, $installerDir | Out-Null
 
 Push-Location $buildDir
@@ -237,6 +242,7 @@ if ($LASTEXITCODE -ne 0) {
     throw "windeployqt failed."
 }
 
+& (Join-Path $PSScriptRoot 'audit-release.ps1') -WindowsDirectory $distDir
 & $InnoCompiler "/DMyAppVersion=$Version" "/DSourceDir=$distDir" "/DInstallerOutputDir=$installerDir" $setupScript
 if ($LASTEXITCODE -ne 0) {
     throw "Inno Setup packaging failed."

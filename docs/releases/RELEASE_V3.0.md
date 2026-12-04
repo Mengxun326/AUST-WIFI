@@ -3,8 +3,8 @@
 ## 🚀 版本信息
 - **版本号**: V3.0.0  
 - **发布日期**: 2025年1月  
-- **开发者**: 王智杰 (安徽理工大学信息安全23-1班)
-- **联系方式**: QQ: 3209697935 | 邮箱: Meng__xun@163.com
+- **开发者**: Mengxun (安徽理工大学项目维护者班)
+- **联系方式**: QQ: 项目 Issues | 邮箱: https://github.com/Mengxun326/AUST-WIFI/issues
 
 ---
 
@@ -205,9 +205,8 @@ macOS → 理论支持，待测试
 
 ## 🏆 开发团队
 
-**主要开发者**：王智杰  
+**主要开发者**：Mengxun
 **所在院校**：安徽理工大学  
-**专业班级**：信息安全23-1班  
 **项目性质**：个人开源项目  
 
 **技术栈**：Qt6 + C++17 + Windows API + Linux 网络工具
@@ -247,7 +246,7 @@ macOS → 理论支持，待测试
 
 ### **获取帮助**
 - **QQ 群**：[待建立]
-- **邮件支持**：Meng__xun@163.com
+- **邮件支持**：https://github.com/Mengxun326/AUST-WIFI/issues
 - **个人博客**：https://www.meng-xun.top
 - **GitHub**：[项目仓库地址](https://github.com/Mengxun326/AUST-WIFI)
 
@@ -286,7 +285,7 @@ macOS → 理论支持，待测试
 
 如果这个项目对您有帮助，请考虑给它一个 ⭐ Star！
 
-*Copyright © 2025 信息安全23-1 王智杰. All rights reserved.*
+*Copyright © 2025 Mengxun. All rights reserved.*
 
 </div>
 

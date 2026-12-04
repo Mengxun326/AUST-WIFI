@@ -25,7 +25,9 @@ MainWindow::MainWindow(QWidget *parent)
     , m_trayMenu(nullptr)
     , m_showConfigAction(nullptr)
     , m_checkUpdateAction(nullptr)
+#ifdef AUST_WIFI_DEVELOPER_TOOLS
     , m_diagnosticsAction(nullptr)
+#endif
     , m_startAction(nullptr)
     , m_stopAction(nullptr)
     , m_quitAction(nullptr)
@@ -46,7 +48,7 @@ MainWindow::MainWindow(QWidget *parent)
     setWindowTitle("AUST WiFi 自动重连工具");
     
     // 设置状态栏显示个人信息（Windows 11风格）
-    statusBar()->showMessage(QString("信息安全23-1 王智杰 | AUST WiFi 自动重连工具 v%1").arg(APP_VERSION));
+    statusBar()->showMessage(QString("AUST WiFi v%1").arg(APP_VERSION));
     
     // 检查是否首次运行
     checkFirstRun();
@@ -265,14 +267,18 @@ void MainWindow::createTrayIcon()
     
     m_showConfigAction = new QAction("配置", this);
     m_checkUpdateAction = new QAction("检查更新", this);
+#ifdef AUST_WIFI_DEVELOPER_TOOLS
     m_diagnosticsAction = new QAction("复制诊断信息", this);
+#endif
     m_startAction = new QAction("开始自动重连", this);
     m_stopAction = new QAction("停止自动重连", this);
     m_quitAction = new QAction("退出", this);
     
     m_trayMenu->addAction(m_showConfigAction);
     m_trayMenu->addAction(m_checkUpdateAction);
+#ifdef AUST_WIFI_DEVELOPER_TOOLS
     m_trayMenu->addAction(m_diagnosticsAction);
+#endif
     m_trayMenu->addSeparator();
     m_trayMenu->addAction(m_startAction);
     m_trayMenu->addAction(m_stopAction);
@@ -287,8 +293,10 @@ void MainWindow::createTrayIcon()
             this, &MainWindow::onShowConfig);
     connect(m_checkUpdateAction, &QAction::triggered,
             this, &MainWindow::onCheckUpdates);
+#ifdef AUST_WIFI_DEVELOPER_TOOLS
     connect(m_diagnosticsAction, &QAction::triggered,
             this, &MainWindow::onCopyDiagnostics);
+#endif
     connect(m_startAction, &QAction::triggered, 
             this, &MainWindow::onToggleAutoReconnect);
     connect(m_stopAction, &QAction::triggered, 
@@ -444,6 +452,7 @@ void MainWindow::onToggleAutoReconnect()
     updateToggleButton();
 }
 
+#ifdef AUST_WIFI_DEVELOPER_TOOLS
 void MainWindow::onCopyDiagnostics()
 {
     if (!m_wifiManager) {
@@ -461,6 +470,8 @@ void MainWindow::onCopyDiagnostics()
         QMessageBox::information(this, "诊断信息", "诊断信息已复制到剪贴板。");
     }
 }
+
+#endif
 
 void MainWindow::updateToggleButton()
 {

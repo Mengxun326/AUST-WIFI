@@ -1,0 +1,11 @@
+// Applied only by the release build script.
+android {
+    packaging {
+        jniLibs {
+            excludes += ['**/libplugins_qmltooling_*.so']
+        }
+        resources {
+            excludes += ['DebugProbesKt.bin']
+        }
+    }
+}

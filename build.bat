@@ -313,8 +313,8 @@ if %errorlevel% equ 0 (
          echo 3. 📚 获取帮助:
      echo    • 查看 README.md 中的故障排除部分
      echo    • 访问 GitHub Issues: github.com/Mengxun326/AUST-WIFI/issues
-     echo    • 邮件联系开发者: Meng__xun@163.com
-     echo    • 开发者QQ: 3209697935
+     echo    • 邮件联系开发者: https://github.com/Mengxun326/AUST-WIFI/issues
+     echo    • 开发者QQ: 项目 Issues
      echo    • 个人博客: https://www.meng-xun.top
     echo.
     echo 4. 🧪 环境测试:
@@ -340,7 +340,7 @@ echo 🙏 感谢使用 AUST WiFi 自动重连工具！
 echo    让校园网连接更智能、更便捷！
 echo    现在支持全体师生！
 echo.
-echo 开发者: 信息安全23-1 王智杰
+echo 开发者: Mengxun
 echo 版本: v4.0.0
 echo ========================================================
 echo.
@@ -350,4 +350,4 @@ exit /b 0
 :retry_build
 echo 🔄 正在重新编译...
 %compiler%
-goto :check_result 
+goto :check_result
