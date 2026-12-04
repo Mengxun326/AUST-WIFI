@@ -37,6 +37,8 @@ return function()
         local lock = core.lock()
         if not lock then return reply({ ok = false, message = "无法锁定配置" }) end
         c = core.config()
+        if account ~= c.account or exit ~= c.exit then c.password = "" end
+        if form("clearPassword") == "1" then c.password = "" end
         c.enabled, c.account, c.exit = enabled == "1", account, exit
         if password ~= "" then c.password = password end
         if c.enabled and (c.account == "" or c.password == "") then
@@ -47,7 +49,7 @@ return function()
             lock:close()
             return reply({ ok = false, message = "配置保存失败" })
         end
-        local applied = os.execute("/etc/init.d/austnet stop >/dev/null 2>&1; " ..
+        local applied = os.execute("/etc/init.d/austnet stop >/dev/null 2>&1 && " ..
             "mkdir -p /tmp/austnet && chmod 700 /tmp/austnet") == 0
         if applied then
             if c.enabled then
@@ -70,8 +72,6 @@ return function()
         status = not c.enabled and "校园网自动认证服务已关闭" or (status ~= "" and status or "等待校园网自动认证服务启动"),
         log = log
     }
-    if method == "GET" and http.formvalue("config") == "1" then
-        payload.password = c.password
-    end
+    payload.hasPassword = c.password ~= ""
     return reply(payload)
 end
