@@ -4,13 +4,21 @@
 
 *开发者：Mengxun*
 
-[![Version](https://img.shields.io/badge/Version-v4.1.0-brightgreen.svg)](https://github.com/Mengxun326/AUST-WIFI/releases)
+[![Version](https://img.shields.io/badge/Version-v4.2.2-brightgreen.svg)](https://github.com/Mengxun326/AUST-WIFI/releases)
 [![License](https://img.shields.io/badge/License-Custom-blue.svg)](./LICENSE)
 [![Qt](https://img.shields.io/badge/Qt-6.7+-green.svg)](https://www.qt.io/)
 [![C++](https://img.shields.io/badge/C++-17-blue.svg)](https://en.cppreference.com/)
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11%20%7C%20Linux-lightgrey.svg)](https://www.microsoft.com/windows/)
-[![下载](https://img.shields.io/badge/下载-V4.1.0-blue.svg)](https://github.com/Mengxun326/AUST-WIFI/releases)
+[![下载](https://img.shields.io/badge/下载-Windows%204.2.2%20%7C%20Android%201.1.2-blue.svg)](https://austlogin.meng-xun.top/)
 [![Star](https://img.shields.io/badge/GitHub-⭐Star-yellow.svg)](https://github.com/Mengxun326/AUST-WIFI)
+
+## 当前发布
+
+Windows 4.2.2（Windows 10/11 64 位）、Android 1.1.2（19，Android 15+ / arm64-v8a）已发布，适配新版校园认证并清理正式包中的开发工具。
+
+[下载安装](https://austlogin.meng-xun.top/) · [双端发布说明](docs/releases/RELEASE_2026_12_04.md)
+
+支持检查更新的旧版本可沿用原更新入口升级，安装仍需用户确认。Android 1.0.0 的 TLS 缺库版本或没有更新功能的早期版本，请手动下载安装一次。
 
 ## 📸 项目预览
 

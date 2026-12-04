@@ -1,0 +1,16 @@
+{
+  "published_at": "2026-12-04",
+  "windows": {
+    "version": "4.2.2",
+    "size": 19659924,
+    "url": "https://www.meng-xun.top/aust-wifi/releases/AUST-WIFI-Setup-4.2.2.exe",
+    "requirements": "Windows 10/11 64 位"
+  },
+  "android": {
+    "version": "1.1.2",
+    "version_code": 19,
+    "size": 26148980,
+    "url": "https://www.meng-xun.top/aust-wifi/android/releases/AUST-WIFI-Android-1.1.2.apk",
+    "requirements": "Android 15 及以上 · arm64-v8a"
+  }
+}

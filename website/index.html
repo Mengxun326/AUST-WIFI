@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="安徽理工大学校园网自动重连工具 - 支持 Windows 和 Android 的校园网自动登录工具">
+    <meta name="keywords" content="安徽理工大学,校园网,自动登录,WiFi,自动重连,AUST">
+    <title>AUST-WIFI - 安徽理工大学校园网自动重连工具</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📡</text></svg>">
+    <style>
+        /* 关键 CSS - 内联以提升首屏渲染速度 */
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;color:#1e293b;background:#fff;line-height:1.6;overflow-x:hidden}
+        .navbar{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(255,255,255,.8);backdrop-filter:blur(10px);border-bottom:1px solid #e2e8f0}
+        .nav-content{display:flex;justify-content:space-between;align-items:center;height:70px;max-width:1200px;margin:0 auto;padding:0 24px}
+        .hero{position:relative;min-height:100vh;display:flex;align-items:center;padding-top:70px;overflow:hidden}
+        .hero-content{text-align:center;max-width:800px;margin:0 auto;padding:80px 0}
+        .container{max-width:1200px;margin:0 auto;padding:0 24px}
+    </style>
+    <link rel="stylesheet" href="styles.css?v=20261204">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <a href="#" class="logo">
+                    <span class="logo-icon">📡</span>
+                    <span class="logo-text">AUST-WIFI</span>
+                </a>
+                <div class="nav-links">
+                    <a href="#features" class="nav-link">功能特性</a>
+
+                    <a href="#download" class="nav-link">下载安装</a>
+                    <a href="#tech" class="nav-link">技术栈</a>
+                    <a href="https://github.com/Mengxun326/AUST-WIFI" target="_blank" class="nav-link github-link">
+                        <span>GitHub</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero 区域 -->
+    <section class="hero">
+
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge fade-in-up">
+                    <span class="badge-icon">✨</span>
+                    <span>Windows 4.2.2 · Android 1.1.2</span>
+                </div>
+                <img class="app-logo" src="assets/app-logo.png" alt="AUST WiFi 应用 Logo" width="88" height="88">
+                <h1 class="hero-title fade-in-up">
+                    <span class="title-main">AUST-WIFI</span>
+                    <span class="title-sub">校园网自动重连工具</span>
+                </h1>
+                <p class="hero-description fade-in-up">
+                    专为安徽理工大学校园网设计，支持 Windows 和 Android，适配新版校园网认证，
+                    告别繁琐的网页登录流程，让校园网连接更轻松。
+                </p>
+                <div class="hero-actions fade-in-up">
+                    <a href="#download" class="btn btn-primary">
+                        <span>立即下载</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                    </a>
+                    <a href="https://www.meng-xun.top" target="_blank" class="btn btn-secondary">
+                        <span>梦寻的博客</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                            <polyline points="15 3 21 3 21 9"></polyline>
+                            <line x1="10" y1="14" x2="21" y2="3"></line>
+                        </svg>
+                    </a>
+                    <a href="https://github.com/Mengxun326/AUST-WIFI" target="_blank" class="btn btn-secondary">
+                        <span>查看源码</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                        </svg>
+                    </a>
+                </div>
+                <div class="hero-stats fade-in-up">
+                    <div class="stat-item">
+                        <div class="stat-value">Windows / Android</div>
+                        <div class="stat-label">系统要求</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">轻量级</div>
+                        <div class="stat-label">应用特点</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">MIT</div>
+                        <div class="stat-label">开源协议</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 功能特性 -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">功能特性</h2>
+                <p class="section-description">精心设计的功能，让校园网连接更智能、更便捷</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3 class="feature-title">自动重连</h3>
+                    <p class="feature-description">保存账号并启用自动登录后，在校园网环境中自动发起认证。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔄</div>
+                    <h3 class="feature-title">断线重连</h3>
+                    <p class="feature-description">网络断开时自动检测并重新连接，保持网络连接稳定。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3 class="feature-title">多通道支持</h3>
+                    <p class="feature-description">支持校园网、中国移动、中国联通、中国电信等多种 ISP 通道选择。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🖥️</div>
+                    <h3 class="feature-title">系统托盘</h3>
+                    <p class="feature-description">最小化到系统托盘，不占用任务栏空间，随时查看连接状态。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔔</div>
+                    <h3 class="feature-title">通知提醒</h3>
+                    <p class="feature-description">连接成功或失败时显示系统通知，让你随时了解网络连接状态。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📝</div>
+                    <h3 class="feature-title">账号保护</h3>
+                    <p class="feature-description">密码在本机加密保存；正式安装包不携带开发调试工具。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚙️</div>
+                    <h3 class="feature-title">简单配置</h3>
+                    <p class="feature-description">简洁的配置界面，轻松设置账号密码和连接参数。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🚀</div>
+                    <h3 class="feature-title">轻量高效</h3>
+                    <p class="feature-description">占用资源少，启动速度快，不影响系统性能。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 下载安装 -->
+    <section id="download" class="download">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">下载安装</h2>
+                <p class="section-description">选择适合您的下载方式，开始体验便捷的校园网连接</p>
+            </div>
+            <div class="download-content">
+                <div class="download-card featured">
+                    <div class="download-badge">推荐</div>
+                    <div class="download-header">
+                        <div class="download-icon">📦</div>
+                        <div>
+                            <h3 class="download-title">Windows 版</h3>
+                            <p class="download-version" id="windows-version">v4.2.2</p>
+                        </div>
+                    </div>
+                    <ul class="download-features">
+                        <li>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <span>自动重连功能</span>
+                        </li>
+                        <li>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <span>多 ISP 通道支持</span>
+                        </li>
+                        <li>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <span>系统托盘集成</span>
+                        </li>
+                        <li>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <span>教师账号优先与账号加密保存</span>
+                        </li>
+                    </ul>
+                    <a id="windows-download" href="https://www.meng-xun.top/aust-wifi/releases/AUST-WIFI-Setup-4.2.2.exe" class="btn btn-primary btn-download">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        <span>立即下载</span>
+                    </a>
+                    <p class="download-info" id="windows-info">18.7 MiB · Windows 10/11 64 位</p>
+                </div>
+                <div class="download-card">
+                    <div class="download-header">
+                        <div><h3 class="download-title">Android 版</h3>
+                        <p class="download-version" id="android-version">v1.1.2</p></div>
+                    </div>
+                    <p class="download-description">支持校园网登录、WiFi 与移动数据并用，以及通过路由器接入校园网。填写完整教师账号密码时优先使用教师账号。</p>
+                    <ul class="download-features">
+                        <li>自动登录与后台守护</li>
+                        <li>应用内检查更新并交给系统安装</li>
+                        <li>正式签名 APK，不含开发调试插件</li>
+                    </ul>
+                    <a id="android-download" href="https://www.meng-xun.top/aust-wifi/android/releases/AUST-WIFI-Android-1.1.2.apk" class="btn btn-primary btn-download">下载 Android APK</a>
+                    <p class="download-info" id="android-info">24.9 MiB · Android 15 及以上 · arm64-v8a</p>
+                    <p class="download-description">首次安装请按系统提示允许安装此来源的应用。后台守护受系统省电策略和运行时长限制。</p>
+                </div>
+            </div>
+            <p class="release-note">发布于 2026-12-04。旧版启动后可检查更新，安装需由用户确认；未提供更新功能的早期版本请直接下载安装包。APK 1.0.0 如遇 TLS 初始化失败，请手动安装新版。</p>
+            <div class="install-steps">
+                <h3 class="steps-title">安装说明</h3>
+                <div class="steps-grid">
+                    <div class="step-item">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4 class="step-title">下载安装包</h4>
+                            <p class="step-description">点击上方下载按钮获取安装包</p>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4 class="step-title">运行安装程序</h4>
+                            <p class="step-description">Windows 双击安装包；Android 按系统提示安装 APK</p>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4 class="step-title">配置账号</h4>
+                            <p class="step-description">首次运行输入校园网账号和密码</p>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h4 class="step-title">开始使用</h4>
+                            <p class="step-description">保存配置并开启自动登录后开始使用</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 技术栈 -->
+    <section id="tech" class="tech">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">技术栈</h2>
+                <p class="section-description">采用现代化的开发技术，确保应用的性能与可维护性</p>
+            </div>
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <div class="tech-icon">💻</div>
+                    <h3 class="tech-title">C++ / Qt 6</h3>
+                    <p class="tech-description">共享认证模块，支持桌面端和 Android</p>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon">🪟</div>
+                    <h3 class="tech-title">Qt Widgets / Qt Quick</h3>
+                    <p class="tech-description">为电脑和手机提供各自适合的操作界面</p>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon">🌐</div>
+                    <h3 class="tech-title">HTTP 客户端</h3>
+                    <p class="tech-description">高效的网络请求处理，稳定可靠</p>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon">💾</div>
+                    <h3 class="tech-title">本地存储</h3>
+                    <p class="tech-description">安全的数据存储方案，保护用户隐私</p>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon">⚡</div>
+                    <h3 class="tech-title">异步编程</h3>
+                    <p class="tech-description">流畅的用户体验，不阻塞界面</p>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon">🔧</div>
+                    <h3 class="tech-title">系统集成</h3>
+                    <p class="tech-description">深度集成 Windows 系统功能</p>
+                </div>
+            </div>
+            <div class="isp-channels">
+                <h3 class="channels-title">支持的 ISP 通道</h3>
+                <div class="channels-grid">
+                    <div class="channel-item">
+                        <div class="channel-icon">🏫</div>
+                        <div>
+                            <h4 class="channel-title">校园网资源</h4>
+                            <p class="channel-description">使用学校提供的账号认证，访问权限以学校规定为准</p>
+                        </div>
+                    </div>
+                    <div class="channel-item">
+                        <div class="channel-icon">📱</div>
+                        <div>
+                            <h4 class="channel-title">中国移动</h4>
+                            <p class="channel-description">使用移动宽带出口</p>
+                        </div>
+                    </div>
+                    <div class="channel-item">
+                        <div class="channel-icon">📶</div>
+                        <div>
+                            <h4 class="channel-title">中国联通</h4>
+                            <p class="channel-description">使用联通宽带出口</p>
+                        </div>
+                    </div>
+                    <div class="channel-item">
+                        <div class="channel-icon">🌐</div>
+                        <div>
+                            <h4 class="channel-title">中国电信</h4>
+                            <p class="channel-description">使用电信宽带出口</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <span class="logo-icon">📡</span>
+                        <span class="logo-text">AUST-WIFI</span>
+                    </div>
+                    <p class="footer-description">专为安徽理工大学校园网设计的自动重连工具</p>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title">产品</h4>
+                    <ul class="footer-links">
+                        <li><a href="#features">功能特性</a></li>
+
+                        <li><a href="#download">下载安装</a></li>
+                        <li><a href="#tech">技术栈</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title">开源</h4>
+                    <ul class="footer-links">
+                        <li><a href="https://github.com/Mengxun326/AUST-WIFI" target="_blank">GitHub 仓库</a></li>
+                        <li><a href="https://github.com/Mengxun326/AUST-WIFI/releases" target="_blank">版本发布</a></li>
+                        <li><a href="https://github.com/Mengxun326/AUST-WIFI/issues" target="_blank">问题反馈</a></li>
+                        <li><a href="https://github.com/Mengxun326/AUST-WIFI/blob/main/LICENSE" target="_blank">MIT 协议</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title">联系我们</h4>
+                    <ul class="footer-links">
+                        <li><a href="https://github.com/Mengxun326" target="_blank">开发者主页</a></li>
+                        <li><a href="https://github.com/Mengxun326/AUST-WIFI/issues/new" target="_blank">提交 Issue</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 AUST-WIFI. 基于 MIT 协议开源.</p>
+                <div class="footer-icp">
+                    <a href="https://beian.miit.gov.cn/" target="_blank" rel="nofollow">皖公网安备34040002000463号</a>
+                    <span class="footer-separator">|</span>
+                    <a href="https://beian.miit.gov.cn/" target="_blank" rel="nofollow">皖ICP备2024053308号-1</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js?v=20261204" defer></script>
+</body>
+</html>
+
