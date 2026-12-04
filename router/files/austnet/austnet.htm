@@ -86,7 +86,7 @@
   const enabled = byId('enabled');
   const controls = form.querySelectorAll('input, select, button');
   const endpoint = location.pathname.replace(/\/$/, '') + '/data';
-  let initialized = false, saving = false, originalPassword = '';
+  let initialized = false, saving = false;
   let savedConfig;
   const setBusy = (busy) => controls.forEach((control) => { control.disabled = busy; });
   function showMessage(text) {
@@ -123,8 +123,8 @@
     syncVisibility();
     byId('account').value = data.account;
     byId('exit').value = data.exit;
-    if (typeof data.password === 'string') originalPassword = data.password;
-    password.value = originalPassword;
+    password.value = '';
+    password.placeholder = data.hasPassword ? '已保存，留空保持不变' : '请输入密码';
     initialized = true;
     setBusy(false);
   }
@@ -143,7 +143,7 @@
     if (!initialized || saving) return;
     saving = true;
     ++sequence;
-    const replacement = turnOff || password.value === originalPassword ? '' : password.value;
+    const replacement = turnOff ? '' : password.value;
     const body = new URLSearchParams({enabled: turnOff ? '0' : '1',
       account: turnOff ? savedConfig.account : byId('account').value.trim(),
       exit: turnOff ? savedConfig.exit : byId('exit').value, password: replacement});
@@ -151,7 +151,6 @@
     showMessage(turnOff ? '正在关闭…' : '正在保存…');
     try {
       const data = await request({method:'POST', body});
-      if (replacement !== '') originalPassword = replacement;
       render(data, true);
       showMessage(turnOff ? '' : '已保存');
     } catch (error) {
