@@ -16,6 +16,7 @@ SOURCES += \
     ../credentialstore.cpp
 
 HEADERS += \
+    ../portalreply.h \
     mobilebackend.h \
     ../app_config.h \
     ../credentialstore.h
@@ -32,8 +33,8 @@ android {
 }
 
 ANDROID_PACKAGE_SOURCE_DIR = $$PWD/android
-ANDROID_VERSION_CODE = 16
-ANDROID_VERSION_NAME = 1.0.6
+ANDROID_VERSION_CODE = 17
+ANDROID_VERSION_NAME = 1.1.0
 
 OTHER_FILES += \
     android/AndroidManifest.xml \

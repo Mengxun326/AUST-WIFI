@@ -1,6 +1,7 @@
 #include "wifimanager.h"
 #include "credentialstore.h"
 #include "app_config.h"
+#include "portalreply.h"
 #include <QApplication>
 #include <QDir>
 #include <QStandardPaths>
@@ -526,11 +527,14 @@ void WiFiManager::checkInternetConnection()
 
 void WiFiManager::sendLoginRequest(const QString &user, const QString &password, const QString &server)
 {
-#ifdef USE_LIBCURL
-    sendPostRequest(user, password, server);
-#else
-    sendPostRequestQt(user, password, server);
-#endif
+    if (m_loginReply) {
+        disconnect(m_loginReply, nullptr, this, nullptr);
+        m_loginReply->abort();
+        m_loginReply->deleteLater();
+    }
+    setConnectionState(ConnectionState::LoggingIn);
+    m_loginReply = new PortalReply(user, password, server, false, this);
+    connect(m_loginReply, &QNetworkReply::finished, this, &WiFiManager::onLoginFinished);
 }
 
 void WiFiManager::startAutoReconnect()
@@ -697,18 +701,7 @@ void WiFiManager::onConnectionCheckFinished()
                 // 开始新的登录尝试时重置重试计数器
                 m_loginRetryCount = 0;
                 
-                if (effectiveUserType == "teacher") {
-                    // 教师使用专门的GET请求登录方法
-                    qDebug() << "教师使用GET请求登录到drcom端点";
-#ifdef USE_LIBCURL
-                    sendTeacherLoginRequest(user, password);
-#else
-                    sendTeacherLoginRequestQt(user, password);
-#endif
-                } else {
-                    // 学生使用POST请求方法
-                    sendLoginRequest(user, password, server);
-                }
+                sendLoginRequest(user, password, effectiveUserType == "teacher" ? "jzg" : server);
             } else {
                 qDebug() << "配置加载失败，无法进行登录";
                 setConnectionState(ConnectionState::Disconnected);
@@ -750,33 +743,9 @@ void WiFiManager::onLoginFinished()
     qDebug() << "登录请求完成，错误代码:" << error << "响应长度:" << response.length();
     
     if (error == QNetworkReply::NoError) {
-            qDebug() << "登录响应:" << response;
             
             // 检查响应内容判断登录是否成功
-            bool loginSuccess = false;
-            if (response.contains(QRegularExpression("\"result\"\\s*:\\s*1(?!\\d)"))) {
-                // 教师登录成功标志（JSONP响应）
-                loginSuccess = true;
-                qDebug() << "检测到教师登录成功标志: result:1";
-            } else if (response.contains("login_ok")) {
-                // 学生登录成功标志（根据实际情况调整）
-                loginSuccess = true;
-                qDebug() << "检测到学生登录成功";
-            } else if (response.contains("UID=") && response.contains("@jzg") && response.contains("ac0=")) {
-                // 教师登录成功标志（HTML页面包含用户信息）
-                loginSuccess = true;
-                qDebug() << "检测到教师登录成功标志: HTML页面包含用户配置信息";
-            } else if (response.length() > 1000 && response.contains("<script") && response.contains("UID=")) {
-                // 教师登录可能成功（返回了配置页面）
-                loginSuccess = true;
-                qDebug() << "检测到可能的教师登录成功: 返回了包含用户信息的配置页面";
-            } else if (response.contains("\"uid\":") && response.contains("@jzg") && 
-                      (response.contains("\"ss5\":") || response.contains("\"ss6\":"))) {
-                // 教师登录成功标志（JSONP响应包含用户详细信息）
-                // 即使result:0，但包含uid和服务器信息说明认证成功
-                loginSuccess = true;
-                qDebug() << "检测到教师登录成功标志: JSONP响应包含用户信息 (uid, ss5/ss6)";
-            }
+            const bool loginSuccess = PortalProtocol::successful(response.toUtf8());
             
             if (loginSuccess) {
                 emit loginResult(true, "登录成功");
@@ -802,7 +771,8 @@ void WiFiManager::onLoginFinished()
                 });
             } else {
                 qDebug() << "登录响应不包含成功标志，可能登录失败";
-                handleLoginFailure("服务器响应异常");
+                const QString detail = PortalProtocol::message(response.toUtf8());
+                handleLoginFailure(detail.isEmpty() ? QStringLiteral("认证服务器未确认登录成功") : detail);
                 return; // 失败情况下直接返回，避免重复清理
             }
         } else {

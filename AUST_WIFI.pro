@@ -44,6 +44,7 @@ SOURCES += \
     uistyles.cpp
 
 HEADERS += \
+    portalreply.h \
     app_config.h \
     mainwindow.h \
     wifimanager.h \

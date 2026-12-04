@@ -1,6 +1,7 @@
 #include "mobilebackend.h"
 
 #include "credentialstore.h"
+#include "portalreply.h"
 
 #include <QCryptographicHash>
 #include <QDateTime>
@@ -835,13 +836,7 @@ void MobileBackend::startStudentLogin(const QString &user, const QString &passwo
     setBusy(true);
     setStatusText(QStringLiteral("正在使用学生账号登录..."));
 
-    QNetworkRequest request{QUrl(kStudentLoginUrl)};
-    request.setHeader(QNetworkRequest::ContentTypeHeader, "application/x-www-form-urlencoded");
-    request.setHeader(QNetworkRequest::UserAgentHeader, "Mozilla/5.0");
-    request.setTransferTimeout(12000);
-
-    const QByteArray data = buildLoginQuery(user, server, password).query(QUrl::FullyEncoded).toUtf8();
-    m_reply = m_networkManager.post(request, data);
+    m_reply = new PortalReply(user, password, server, true, this);
     connect(m_reply, &QNetworkReply::finished, this, &MobileBackend::finishLogin);
 }
 
@@ -860,16 +855,7 @@ void MobileBackend::startTeacherLogin(const QString &user, const QString &passwo
     setBusy(true);
     setStatusText(QStringLiteral("正在使用教师账号登录..."));
 
-    QUrl url(kTeacherLoginUrl);
-    url.setQuery(buildLoginQuery(user, "jzg", password));
-
-    QNetworkRequest request(url);
-    request.setHeader(QNetworkRequest::UserAgentHeader, "Mozilla/5.0");
-    request.setRawHeader("Accept", "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8");
-    request.setRawHeader("Accept-Language", "zh-CN,zh;q=0.8,en-US;q=0.5,en;q=0.3");
-    request.setTransferTimeout(12000);
-
-    m_reply = m_networkManager.get(request);
+    m_reply = new PortalReply(user, password, QStringLiteral("jzg"), true, this);
     connect(m_reply, &QNetworkReply::finished, this, &MobileBackend::finishLogin);
 }
 
@@ -1523,7 +1509,8 @@ void MobileBackend::finishLogin()
             return;
         }
         m_currentLoginAutomatic = false;
-        setStatusText(QStringLiteral("服务器响应异常，可能登录失败（HTTP %1）").arg(statusCode));
+        const QString detail = PortalProtocol::message(response.toUtf8());
+        setStatusText(detail.isEmpty() ? QStringLiteral("认证服务器未确认登录成功（HTTP %1）").arg(statusCode) : detail);
         emit loginFailed(m_statusText);
         return;
     }
@@ -1541,24 +1528,7 @@ void MobileBackend::finishLogin()
 
 bool MobileBackend::responseLooksSuccessful(const QString &response) const
 {
-    if (response.contains(QRegularExpression("\"result\"\\s*:\\s*1(?!\\d)"))
-        || response.contains("\"result\":\"1\"")
-        || response.contains("login_ok", Qt::CaseInsensitive)
-        || response.contains(QStringLiteral("登录成功"))
-        || response.contains(QStringLiteral("认证成功"))) {
-        return true;
-    }
-    if (response.contains("UID=") && response.contains("@jzg") && response.contains("ac0=")) {
-        return true;
-    }
-    if (response.length() > 1000 && response.contains("<script", Qt::CaseInsensitive) && response.contains("UID=")) {
-        return true;
-    }
-    if (response.contains("\"uid\":") && response.contains("@jzg") &&
-        (response.contains("\"ss5\":") || response.contains("\"ss6\":"))) {
-        return true;
-    }
-    return false;
+    return PortalProtocol::successful(response.toUtf8());
 }
 
 void MobileBackend::clearReply()
