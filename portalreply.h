@@ -123,8 +123,12 @@ private:
     {
         if (isFinished()) return;
         if (!query.isEmpty()) {
+            QUrlQuery ordered;
+            const auto items = query.queryItems();
+            for (const auto &item : items) if (item.first == "callback") ordered.addQueryItem(item.first, item.second);
+            for (const auto &item : items) if (item.first != "callback") ordered.addQueryItem(item.first, item.second);
             // QUrlQuery preserves literal '+', whereas portal query parsing treats it as space.
-            url.setQuery(query.query(QUrl::FullyEncoded).replace('+', "%2B"));
+            url.setQuery(ordered.query(QUrl::FullyEncoded).replace('+', "%2B"));
         }
         QNetworkRequest request(url);
         request.setTransferTimeout(stage == Stage::Login ? 12000 : 5000);
@@ -137,8 +141,8 @@ private:
             m_pending = nullptr;
             const auto body = reply->readAll();
             const auto error = reply->error();
-            const auto text = reply->errorString();
             const int status = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
+            const QString text = QStringLiteral("认证请求失败（网络错误 %1，HTTP %2）").arg(int(error)).arg(status);
             reply->deleteLater();
             if (stage == Stage::Login) {
                 if (error != NoError) { fail(error, text); return; }
@@ -186,7 +190,8 @@ private:
 
     void submit()
     {
-        if (m_config.value("captcha_enable").toVariant().toInt() != 0 || m_config.value("enable_slide_verify").toVariant().toInt() != 0) {
+        // A page-only slider does not imply that the Dr.COM client API requires it.
+        if (m_config.value("captcha_enable").toVariant().toInt() != 0) {
             fail(AuthenticationRequiredError, QStringLiteral("校园网已启用验证码，请在浏览器完成认证"));
             return;
         }

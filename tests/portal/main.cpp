@@ -14,6 +14,28 @@ static void require(bool value, const char *message)
 int main(int argc, char **argv)
 {
     QCoreApplication app(argc, argv);
+    if (app.arguments().contains("--login-real")) {
+        QTextStream input(stdin);
+        const QString user = input.readLine().trimmed();
+        const QString password = input.readLine();
+        if (user.isEmpty() || password.isEmpty()) return 2;
+        const bool mobile = app.arguments().contains("--mobile");
+        PortalReply reply(user, password, "aust", mobile, nullptr);
+        QEventLoop loop;
+        QObject::connect(&reply, &QNetworkReply::finished, &loop, &QEventLoop::quit);
+        loop.exec();
+        const QByteArray body = reply.readAll();
+        const auto object = PortalProtocol::parseObject(body);
+        QTextStream(stdout) << "mode=" << (mobile ? "mobile" : "desktop")
+            << " network_error=" << int(reply.error())
+            << " http=" << reply.attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt()
+            << " success=" << PortalProtocol::successful(body)
+            << " result=" << object.value("result").toVariant().toString()
+            << " ret_code=" << object.value("ret_code").toVariant().toString()
+            << " message=" << PortalProtocol::message(body)
+            << (reply.error() == QNetworkReply::NoError ? QString() : " " + reply.errorString()) << "\n";
+        return reply.error() == QNetworkReply::NoError && PortalProtocol::successful(body) ? 0 : 1;
+    }
     if (app.arguments().contains("--probe")) {
         QNetworkAccessManager manager;
         manager.setProxy(QNetworkProxy::NoProxy);
@@ -43,7 +65,7 @@ int main(int argc, char **argv)
     require(PortalProtocol::variable("var port=801;", "port") == "801", "numeric variable");
     require(PortalProtocol::encodeField("abc", "10.0.0.1") == "7f7c7d", "browser XOR vector");
 
-    for (const int scenario : {0, 1, 2, 3}) {
+    for (const int scenario : {0, 1, 2, 3, 4}) {
         const bool portal = scenario == 1;
         const bool captcha = scenario == 2;
         const bool teacher = scenario == 3;
@@ -64,8 +86,9 @@ int main(int argc, char **argv)
                     else if (url.path() == "/a40.js") body = "var jsVersion='4.5.1';";
                     else if (url.path().endsWith("loadConfig")) body = captcha
                         ? "cb({\"data\":{\"captcha_enable\":1}})" : (portal
-                        ? "cb({\"data\":{\"login_method\":1,\"account_prefix\":1}})" : "cb({\"code\":500,\"result\":0})");
+                        ? "cb({\"data\":{\"login_method\":1,\"account_prefix\":1,\"enable_slide_verify\":\"1\"}})" : "cb({\"code\":500,\"result\":0})");
                     else {
+                        require(target.split('?').value(1).startsWith("callback="), "Dr.COM callback must be first");
                         const QUrlQuery query(url);
                         require(url.path() == (portal ? "/eportal/portal/login" : "/drcom/login"), "selected endpoint");
                         require(query.queryItemValue("upass", QUrl::FullyDecoded) == (portal ? PortalProtocol::encodeField("p+&= test", "10.0.0.1") : "p+&= test"), "special password preserved");
@@ -77,7 +100,8 @@ int main(int argc, char **argv)
                         submitted = true;
                         body = "cb({\"result\":1})";
                     }
-                    socket->write("HTTP/1.1 200 OK\r\nConnection: close\r\nContent-Length: " + QByteArray::number(body.size()) + "\r\n\r\n" + body);
+                    const QByteArray status = scenario == 4 && url.path().endsWith("/login") ? "404 Not Found" : "200 OK";
+                    socket->write("HTTP/1.1 " + status + "\r\nConnection: close\r\nContent-Length: " + QByteArray::number(body.size()) + "\r\n\r\n" + body);
                     socket->disconnectFromHost();
                 });
                 QObject::connect(socket, &QTcpSocket::disconnected, socket, &QObject::deleteLater);
@@ -90,6 +114,9 @@ int main(int argc, char **argv)
         loop.exec();
         if (captcha) {
             require(reply.error() == QNetworkReply::AuthenticationRequiredError && !submitted, "captcha does not submit credentials");
+        } else if (scenario == 4) {
+            require(reply.error() != QNetworkReply::NoError && submitted, "network failure propagated");
+            require(!reply.errorString().contains("upass") && !reply.errorString().contains("p+&= test"), "network errors omit credential URL");
         } else {
             require(reply.error() == QNetworkReply::NoError && submitted, "complete discovery and login");
             require(PortalProtocol::successful(reply.readAll()), "final reply readable");
