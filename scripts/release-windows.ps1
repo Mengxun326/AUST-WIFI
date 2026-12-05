@@ -155,6 +155,9 @@ if (-not $Version) {
 if ($Version -notmatch '^\d+\.\d+\.\d+([.-][A-Za-z0-9]+)?$') {
     throw "Version must look like 4.0.0 or 4.0.0-beta: $Version"
 }
+if ([int]($Version.Split('.')[0]) -ge 5) {
+    throw 'Windows 5+ uses scripts/prepare-native-release.ps1. This legacy script builds Qt and must not publish native versions.'
+}
 
 if (-not $MinSupportedVersion) {
     $MinSupportedVersion = "3.0.0"

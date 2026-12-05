@@ -1,0 +1,87 @@
+# SignPath Free Signing Application Preparation
+
+Status: **not submitted, not approved, no certificate issued**.
+Prepared 2026-12-04 after the maintainer confirmed MIT license alignment.
+The provider's current form and review, not this document, determine eligibility.
+
+## Maintainer Checklist
+
+- [x] Existing root MIT copyright retained; installer `LICENSE.txt` aligned to MIT.
+- [x] Conflicting custom-license claims removed from the README.
+- [x] Draft signing policy and Windows privacy notice prepared.
+- [x] Unsigned GitHub-hosted Windows build workflow authored with pinned actions,
+      read-only repository permission, artifact provenance and no private secrets.
+- [ ] Review and commit/push the native sources, workflow and application documents.
+- [ ] Run the workflow on GitHub and retain a successful public run/artifact link.
+- [ ] Enable/confirm GitHub MFA and suitable protected-branch/release controls.
+- [ ] Confirm ownership/redistribution rights for all included artwork and dependencies.
+- [ ] Ask SignPath about the self-contained Windows App SDK runtime's eligibility.
+- [ ] Confirm maintainer/reviewer/approver roles; do not invent a multi-person team.
+- [ ] Supply a working maintainer email directly in the official form.
+- [ ] Submit the application and respond to review. Approval is not guaranteed.
+
+Local preparation has not published these changes. Older RC3 installers retain
+their original license notice and are not made compliant by editing source files.
+Use a new reviewed CI build, not a hand-uploaded historical installer, for enrollment.
+
+## Official Links
+
+- Application: https://signpath.org/apply
+- Terms: https://signpath.org/terms
+- GitHub build-origin integration: https://docs.signpath.io/trusted-build-systems/github
+
+The free service uses a certificate issued to SignPath Foundation, not a personal
+certificate issued to the project nickname. It is not a downloadable private PFX.
+Do not send private signing keys, campus credentials or identity documents here.
+
+## Project Fields
+
+These are draft values to adapt to the actual form, not verified form-field labels.
+
+| Item | Value |
+| --- | --- |
+| Project | AUST WiFi |
+| Repository | https://github.com/Mengxun326/AUST-WIFI |
+| Project/download site | https://austlogin.meng-xun.top/ |
+| Maintainer | Mengxun326 |
+| License | MIT for project-owned code; dependencies retain their own licenses |
+| Target | Windows 10 2004+ / Windows 11 x64 native desktop client |
+| Build workflow | `.github/workflows/native-build.yml` (public run pending) |
+| Signing policy | `docs/CODE_SIGNING_POLICY.md` (public URL pending push) |
+| Privacy notice | `docs/PRIVACY_WINDOWS_NATIVE.md` (public URL pending push) |
+| Email | Enter your own monitored email in the official application |
+
+## English Description
+
+AUST WiFi is a free campus-network authentication helper for Anhui University of
+Science and Technology. The Windows native client uses C++/WinRT and WinUI 3. It
+lets users authenticate with their own student or teacher accounts and reconnect
+after network interruptions. It uses the school's normal authentication portal;
+it does not bypass authentication, scan for vulnerabilities or exploit network
+services. Passwords are stored locally using Windows DPAPI and are not sent to
+the project's update server.
+
+We would like to apply for SignPath Foundation's free open-source code signing
+program for the Windows executable and installer. Project-owned code uses MIT;
+the installer license notice has been aligned with the root license. Third-party
+dependencies retain their own licenses and signatures. The self-contained Windows
+package includes the Microsoft Windows App SDK runtime. Please confirm whether
+this redistribution is acceptable under your dependency/system-library rules.
+
+We are preparing a GitHub-hosted Windows build workflow that uploads unsigned
+artifacts with source/run provenance. Once the workflow has passed publicly, we
+will provide its run URL. Signing integration and manual release approval will be
+configured according to your review requirements; we do not currently claim that
+the project is enrolled or that existing installers have a Foundation signature.
+
+## After Approval
+
+Use the actual organization/project/policy identifiers supplied by SignPath.
+Configure only the required scoped submission secret and manual approvers.
+Install the official GitHub integration with the least required repository access.
+Do not create fake identifiers or commit a token. First test the approved signing
+configuration, then verify the executable/installer signatures and timestamps.
+Only afterward regenerate the final update hashes and signed manifest.
+
+For download/release pages, link the signing policy and privacy notice and add the
+provider attribution only when approval and actual signing are in place.

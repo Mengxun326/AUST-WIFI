@@ -1,0 +1,79 @@
+name: Native Windows unsigned build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'windows-native/**'
+      - 'tests/native/**'
+      - 'scripts/*native*.ps1'
+      - 'app_config.h'
+      - 'LICENSE*'
+      - 'icons/app.ico'
+      - 'android/assets/logo.png'
+      - '.github/workflows/native-build.yml'
+  pull_request:
+    paths:
+      - 'windows-native/**'
+      - 'tests/native/**'
+      - 'scripts/*native*.ps1'
+      - 'app_config.h'
+      - 'LICENSE*'
+      - 'icons/app.ico'
+      - 'android/assets/logo.png'
+      - '.github/workflows/native-build.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 40
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Checkout reviewed source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Select installed Windows SDK
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $kits = "${env:ProgramFiles(x86)}\Windows Kits\10"
+          $sdk = Get-ChildItem "$kits\Include" -Directory |
+            Where-Object { $_.Name -match '^10\.0\.\d+\.0$' -and [version]$_.Name -ge [version]'10.0.19041.0' -and (Test-Path "$($_.FullName)\um\Windows.h") -and (Test-Path "$kits\Lib\$($_.Name)\um\x64\kernel32.lib") } |
+            Sort-Object { [version]$_.Name } -Descending | Select-Object -First 1
+          if (!$sdk) { throw 'No compatible Windows SDK is installed.' }
+          "WINDOWS_SDK_VERSION=$($sdk.Name)" >> $env:GITHUB_ENV
+      - name: Build production executable and run synthetic core tests
+        run: ./scripts/build-native.ps1 -Test -WindowsSdkVersion $env:WINDOWS_SDK_VERSION
+      - name: Package and audit unsigned production payload
+        run: ./scripts/package-native.ps1 -SkipBuild
+      - name: Assemble limited public artifacts
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $receipt = Get-Content build/native-package-receipt.json -Raw | ConvertFrom-Json
+          New-Item -ItemType Directory build/native-ci-artifacts | Out-Null
+          Copy-Item -LiteralPath $receipt.installer,$receipt.portable -Destination build/native-ci-artifacts
+          Copy-Item -LiteralPath LICENSE,LICENSE.txt -Destination build/native-ci-artifacts
+          [ordered]@{
+            commit = $env:GITHUB_SHA
+            run = "$env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY/actions/runs/$env:GITHUB_RUN_ID"
+            version = $receipt.version
+            windows_sdk = $env:WINDOWS_SDK_VERSION
+            installer_sha256 = $receipt.installer_sha256
+            portable_sha256 = $receipt.portable_sha256
+            publisher_signed = $false
+          } | ConvertTo-Json | Set-Content build/native-ci-artifacts/build-provenance.json -Encoding utf8NoBOM
+      - name: Upload unsigned artifacts for review, not publication
+        id: unsigned
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: native-unsigned-${{ github.sha }}
+          path: build/native-ci-artifacts/*
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64"><Configuration>Debug</Configuration><Platform>x64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64"><Configuration>Release</Configuration><Platform>x64</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <EnableSmokeTests Condition="'$(EnableSmokeTests)'==''">false</EnableSmokeTests>
+    <NativeBuildFlavor Condition="'$(EnableSmokeTests)'=='true'">native-smoke</NativeBuildFlavor>
+    <NativeBuildFlavor Condition="'$(NativeBuildFlavor)'==''">native</NativeBuildFlavor>
+    <ProjectGuid>{4DE48DC5-86CA-4846-BB80-D6E73B72B079}</ProjectGuid>
+    <RootNamespace>AustWiFi</RootNamespace>
+    <NuGetTargetMoniker>native,Version=v0.0</NuGetTargetMoniker>
+    <NuGetRuntimeIdentifier>win-x64</NuGetRuntimeIdentifier>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <WindowsTargetPlatformVersion>10.0.19041.0</WindowsTargetPlatformVersion>
+    <WindowsTargetPlatformMinVersion>10.0.19041.0</WindowsTargetPlatformMinVersion>
+    <AppContainerApplication>false</AppContainerApplication>
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <WindowsAppSDKBootstrapInitialize>false</WindowsAppSDKBootstrapInitialize>
+    <UseWinUI>true</UseWinUI>
+    <EnableMsixTooling>false</EnableMsixTooling>
+    <CppWinRTOptimized>true</CppWinRTOptimized>
+    <CppWinRTGenerateWindowsMetadata>false</CppWinRTGenerateWindowsMetadata>
+    <RestorePackagesPath>$(MSBuildThisFileDirectory)..\build\native-packages</RestorePackagesPath>
+    <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)..\build\$(NativeBuildFlavor)-obj\</BaseIntermediateOutputPath>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType><PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet><UseDebugLibraries Condition="'$(Configuration)'=='Debug'">true</UseDebugLibraries>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup>
+    <OutDir>$(MSBuildThisFileDirectory)..\build\$(NativeBuildFlavor)\$(Configuration)\</OutDir>
+    <IntDir>$(BaseIntermediateOutputPath)$(Configuration)\</IntDir>
+    <TargetName>AUST_WIFI</TargetName>
+    <LinkIncremental Condition="'$(Configuration)'=='Release'">false</LinkIncremental>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <LanguageStandard>stdcpp20</LanguageStandard><WarningLevel>Level4</WarningLevel>
+      <AdditionalOptions>/utf-8 /bigobj %(AdditionalOptions)</AdditionalOptions>
+      <PreprocessorDefinitions>WIN32_LEAN_AND_MEAN;NOMINMAX;UNICODE;_UNICODE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions Condition="'$(EnableSmokeTests)'=='true'">AUST_ENABLE_SMOKE_TESTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(MSBuildThisFileDirectory);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <RuntimeLibrary Condition="'$(Configuration)'=='Release'">MultiThreaded</RuntimeLibrary>
+      <DebugInformationFormat Condition="'$(Configuration)'=='Release'">None</DebugInformationFormat>
+      <RuntimeLibrary Condition="'$(Configuration)'=='Debug'">MultiThreadedDebug</RuntimeLibrary>
+    </ClCompile>
+    <Link><SubSystem>Windows</SubSystem><GenerateDebugInformation Condition="'$(Configuration)'=='Release'">false</GenerateDebugInformation><AdditionalDependencies>windowsapp.lib;winhttp.lib;wlanapi.lib;crypt32.lib;bcrypt.lib;shlwapi.lib;comctl32.lib;shell32.lib;dwmapi.lib;%(AdditionalDependencies)</AdditionalDependencies></Link>
+    <Manifest><AdditionalManifestFiles>app.manifest</AdditionalManifestFiles></Manifest>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="1.8.260921001" />
+    <PackageReference Include="Microsoft.Windows.CppWinRT" Version="2.0.240405.15" />
+    <PackageReference Include="nlohmann.json" Version="3.11.3" />
+  </ItemGroup>
+  <ItemGroup><ClCompile Include="main.cpp" /><ClCompile Include="core.cpp" /><ClCompile Include="portal.cpp" /><ClCompile Include="update.cpp" /><ClCompile Include="engine.cpp" /></ItemGroup>
+  <ItemGroup><ClInclude Include="core.h" /></ItemGroup>
+  <ItemGroup><ResourceCompile Include="app.rc" /></ItemGroup>
+  <ItemGroup><Content Include="MainWindow.xaml"><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content></ItemGroup>
+  <Target Name="CopyShellAssets" AfterTargets="Build">
+    <Copy SourceFiles="$(MSBuildThisFileDirectory)MainWindow.xaml" DestinationFolder="$(OutDir)" />
+    <Copy SourceFiles="$(MSBuildThisFileDirectory)..\android\assets\logo.png" DestinationFiles="$(OutDir)app-logo.png" />
+    <Copy SourceFiles="$(MSBuildThisFileDirectory)..\icons\app.ico" DestinationFiles="$(OutDir)app.ico" />
+    <Copy SourceFiles="$(MSBuildThisFileDirectory)THIRD_PARTY_NOTICES.txt" DestinationFolder="$(OutDir)" />
+    <Copy SourceFiles="$(RestorePackagesPath)\microsoft.windowsappsdk\1.8.260921001\license.txt" DestinationFiles="$(OutDir)Microsoft-WindowsAppSDK-LICENSE.txt" />
+  </Target>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

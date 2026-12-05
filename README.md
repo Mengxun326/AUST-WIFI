@@ -20,6 +20,12 @@ Windows 4.2.2（Windows 10/11 64 位）、Android 1.1.2（19，Android 15+ / arm
 
 支持检查更新的旧版本可沿用原更新入口升级，安装仍需用户确认。Android 1.0.0 的 TLS 缺库版本或没有更新功能的早期版本，请手动下载安装一次。
 
+## Windows v5.0 原生预览
+
+Windows 新版使用 C++/WinRT、WinUI 3 和 Windows 原生网络及凭据 API，独立工程位于 `windows-native`，不依赖 Qt。当前为 **5.0.0-rc.3 正式候选版**，已完善布局、草稿保护、键盘操作和状态反馈，发布构建已移除测试入口；实机验收前不会替换线上 4.2.2 正式版，也不改动 Android。
+
+[构建及测试说明](windows-native/README.md) · [迁移进度与发布门槛](docs/NATIVE_V5_PROGRESS.md)
+
 ## 📸 项目预览
 
 ![AUST WiFi Logo](./icons/app.ico)
@@ -449,13 +455,14 @@ git push origin v4.1.0
 
 ## 📄 许可证
 
-本项目采用自定义许可证，详情请参见 [LICENSE](./LICENSE) 文件。
+本项目自有代码采用 [MIT License](./LICENSE)，安装程序中的 `LICENSE.txt` 与其一致。第三方依赖及素材保留各自的许可证和权利声明。
 
-### 使用条款
-- ✅ **允许**：个人学习、研究使用
-- ✅ **允许**：校内分享传播
-- ❌ **禁止**：商业用途
-- ❌ **禁止**：未经授权的修改和重发布
+MIT 允许使用、修改、再分发和商业使用；再分发时须保留版权声明及许可文本。软件按现状提供，不附带保证。使用校园网时仍需遵守网络运营方的规定，许可证不授予任何绕过认证或未经授权访问网络的权利。
+
+## Code signing policy
+
+正在准备申请 SignPath Foundation 免费签名，尚未获批，当前安装包仍未获得发布者代码签名。
+参见 [Code signing policy](docs/CODE_SIGNING_POLICY.md)、[Windows 隐私说明](docs/PRIVACY_WINDOWS_NATIVE.md) 和 [申请准备清单](docs/SIGNPATH_APPLICATION.md)。
 
 ## 🤝 致谢
 

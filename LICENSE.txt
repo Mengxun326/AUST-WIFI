@@ -1,72 +1,21 @@
-AUST WiFi 自动重连工具 软件许可协议
+MIT License
 
-版权所有 (C) 2025 Mengxun
-===============================================
+Copyright (c) 2025 MengXun
 
-软件使用许可协议
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-本软件("AUST WiFi 自动重连工具")是专为安徽理工大学校园网环境开发的智能网络管理工具。
-在使用本软件之前，请仔细阅读以下条款。
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-一、许可范围
-1. 本软件供安徽理工大学在校师生个人学习和工作使用
-2. 支持学生和教师双用户类型，提供智能配置管理
-3. 用户可以在个人计算机上安装和使用本软件（支持Windows和Linux系统）
-4. 禁止对本软件进行逆向工程、反编译或反汇编
-5. 禁止删除或修改软件中的版权信息
-
-二、使用限制
-1. 本软件仅可用于合法的校园网连接目的
-2. 用户必须遵守学校的网络使用规定和政策
-3. 禁止使用本软件进行任何违法或不当行为
-4. 禁止将本软件用于商业目的或营利活动
-5. 不得将软件用于非安徽理工大学网络环境
-
-三、功能说明
-1. 本软件v3.0提供以下核心功能：
-   - Windows 11 Fluent Design现代化界面
-   - 完全异步架构，UI响应速度提升300%
-   - 跨平台支持（Windows和Linux）
-   - 双配置智能管理功能
-   - WiFi智能检测和自动用户类型识别（支持中文WiFi名称）
-   - 企业级稳定性和智能重试机制
-   - 专业用户界面和配置管理
-
-四、数据保护
-1. 用户凭据使用Windows DPAPI加密存储在本地（Windows系统）
-2. Linux系统使用系统密钥环或加密配置文件存储
-3. 软件不向任何第三方服务器发送用户数据
-4. 所有网络通信仅限于学校官方认证服务器
-5. 支持完全卸载和配置数据清理
-
-五、免责声明
-1. 本软件按"现状"提供，不提供任何明示或暗示的保证
-2. 开发者不对软件的适用性、可靠性或准确性作任何保证
-3. 用户承担使用本软件的全部风险
-4. 开发者不对因使用本软件而导致的任何损失承担责任
-
-六、技术支持
-1. 本软件提供开源社区技术支持
-2. 问题反馈：https://github.com/Mengxun326/AUST-WIFI/issues
-3. 邮件联系：https://github.com/Mengxun326/AUST-WIFI/issues
-4. 项目主页：https://github.com/Mengxun326/AUST-WIFI
-5. 个人博客：https://www.meng-xun.top
-
-七、协议变更
-1. 开发者保留随时修改本协议的权利
-2. 协议修改后，继续使用软件即表示接受新协议
-
-八、法律适用
-1. 本协议适用中华人民共和国法律
-2. 如发生争议，由安徽省淮南市有管辖权的人民法院管辖
-
-点击"我接受"按钮表示您已阅读、理解并同意接受本协议的所有条款。
-如果您不同意本协议的任何条款，请点击"我不接受"并卸载本软件。
-
-===============================================
-AUST WiFi 自动重连工具 v3.0.0
-开发者：Mengxun
-GitHub：https://github.com/Mengxun326/AUST-WIFI
-个人博客：https://www.meng-xun.top
-问题反馈：https://github.com/Mengxun326/AUST-WIFI/issues
-最后更新：2025年12月
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

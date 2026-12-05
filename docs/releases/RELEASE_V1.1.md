@@ -288,6 +288,8 @@ void WiFiManager::sendTeacherLoginRequestQt(const QString &user, const QString &
 
 ## ⚖️ 许可证和使用声明
 
+> 历史发布记录：以下条款为当时的说明，不代表当前主分支的授权。当前项目自有代码以 [MIT License](../../LICENSE) 为准；历史安装包中的说明不会随源码更新而自动改变。
+
 ### 📋 **使用条款**
 - ✅ **学习研究**: 欢迎用于个人学习和技术研究
 - ✅ **师生使用**: 鼓励安理全体师生使用
