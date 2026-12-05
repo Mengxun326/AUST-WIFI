@@ -22,8 +22,8 @@ try {
         if ($hash -ne (Get-FileHash -LiteralPath $target).Hash) { throw "Payload mismatch: $($entry.FullName)" }
     }
 } finally { $zip.Dispose() }
-foreach ($pair in @(@('app.ico','icons/app.ico'),@('app-logo.png','android/assets/logo.png'))) {
-    if ((Get-FileHash (Join-Path $package.stage $pair[0])).Hash -ne (Get-FileHash (Join-Path $root $pair[1])).Hash) { throw 'Original branding mismatch.' }
+foreach ($pair in @(@('app.ico','icons/app.ico'),@('app-logo.png','android/assets/logo.png'),@('AUST-WIFI-LICENSE.txt','LICENSE'))) {
+    if ((Get-FileHash (Join-Path $package.stage $pair[0])).Hash -ne (Get-FileHash (Join-Path $root $pair[1])).Hash) { throw "Release asset mismatch: $($pair[0])" }
 }
 $application = Join-Path $package.stage 'AUST_WIFI.exe'
 if ((Get-FileHash $application).Hash.ToLowerInvariant() -ne $package.application_sha256) { throw 'Application identity mismatch.' }

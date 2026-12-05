@@ -28,7 +28,10 @@ license; eligibility for the Foundation's dependency rules must be confirmed.
 The `Native Windows unsigned build` workflow builds from source on GitHub-hosted
 Windows runners, tests and audits the payload, then uploads unsigned artifacts.
 It does not request signatures, create a GitHub Release, upload to the update
-server or access private signing material. It has not yet run remotely.
+server or access private signing material. Its first public run passed on
+2026-12-05: https://github.com/Mengxun326/AUST-WIFI/actions/runs/47490969916 .
+That bootstrap run predates the additional packaged MIT notice; use the latest
+successful reviewed build when submitting signing requests.
 
 After approval, SignPath integration must verify build origin, restrict repository
 and release refs, and require manual approval. The intended signing order is:

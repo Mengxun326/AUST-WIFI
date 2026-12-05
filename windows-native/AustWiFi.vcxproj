@@ -66,6 +66,7 @@
     <Copy SourceFiles="$(MSBuildThisFileDirectory)..\android\assets\logo.png" DestinationFiles="$(OutDir)app-logo.png" />
     <Copy SourceFiles="$(MSBuildThisFileDirectory)..\icons\app.ico" DestinationFiles="$(OutDir)app.ico" />
     <Copy SourceFiles="$(MSBuildThisFileDirectory)THIRD_PARTY_NOTICES.txt" DestinationFolder="$(OutDir)" />
+    <Copy SourceFiles="$(MSBuildThisFileDirectory)..\LICENSE" DestinationFiles="$(OutDir)AUST-WIFI-LICENSE.txt" />
     <Copy SourceFiles="$(RestorePackagesPath)\microsoft.windowsappsdk\1.8.260921001\license.txt" DestinationFiles="$(OutDir)Microsoft-WindowsAppSDK-LICENSE.txt" />
   </Target>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

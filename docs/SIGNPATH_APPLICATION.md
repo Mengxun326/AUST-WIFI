@@ -2,6 +2,7 @@
 
 Status: **not submitted, not approved, no certificate issued**.
 Prepared 2026-12-04 after the maintainer confirmed MIT license alignment.
+Public source preparation continued on 2026-12-05.
 The provider's current form and review, not this document, determine eligibility.
 
 ## Maintainer Checklist
@@ -11,8 +12,8 @@ The provider's current form and review, not this document, determine eligibility
 - [x] Draft signing policy and Windows privacy notice prepared.
 - [x] Unsigned GitHub-hosted Windows build workflow authored with pinned actions,
       read-only repository permission, artifact provenance and no private secrets.
-- [ ] Review and commit/push the native sources, workflow and application documents.
-- [ ] Run the workflow on GitHub and retain a successful public run/artifact link.
+- [x] Review and commit/push the native sources, workflow and application documents.
+- [x] Run the workflow on GitHub and retain a successful public run/artifact link.
 - [ ] Enable/confirm GitHub MFA and suitable protected-branch/release controls.
 - [ ] Confirm ownership/redistribution rights for all included artwork and dependencies.
 - [ ] Ask SignPath about the self-contained Windows App SDK runtime's eligibility.
@@ -20,9 +21,11 @@ The provider's current form and review, not this document, determine eligibility
 - [ ] Supply a working maintainer email directly in the official form.
 - [ ] Submit the application and respond to review. Approval is not guaranteed.
 
-Local preparation has not published these changes. Older RC3 installers retain
-their original license notice and are not made compliant by editing source files.
-Use a new reviewed CI build, not a hand-uploaded historical installer, for enrollment.
+The native sources, MIT alignment and unsigned workflow have been published to
+the public repository. Older locally built RC3 installers retain their original
+license notice; source edits do not modify those files. Use a new reviewed CI
+build, not a hand-uploaded historical installer, for enrollment. Native packaging
+must include `AUST-WIFI-LICENSE.txt` matching the root MIT license.
 
 ## Official Links
 
@@ -46,9 +49,9 @@ These are draft values to adapt to the actual form, not verified form-field labe
 | Maintainer | Mengxun326 |
 | License | MIT for project-owned code; dependencies retain their own licenses |
 | Target | Windows 10 2004+ / Windows 11 x64 native desktop client |
-| Build workflow | `.github/workflows/native-build.yml` (public run pending) |
-| Signing policy | `docs/CODE_SIGNING_POLICY.md` (public URL pending push) |
-| Privacy notice | `docs/PRIVACY_WINDOWS_NATIVE.md` (public URL pending push) |
+| Build workflow | https://github.com/Mengxun326/AUST-WIFI/actions/workflows/native-build.yml |
+| Signing policy | https://github.com/Mengxun326/AUST-WIFI/blob/main/docs/CODE_SIGNING_POLICY.md |
+| Privacy notice | https://github.com/Mengxun326/AUST-WIFI/blob/main/docs/PRIVACY_WINDOWS_NATIVE.md |
 | Email | Enter your own monitored email in the official application |
 
 ## English Description
@@ -68,11 +71,25 @@ dependencies retain their own licenses and signatures. The self-contained Window
 package includes the Microsoft Windows App SDK runtime. Please confirm whether
 this redistribution is acceptable under your dependency/system-library rules.
 
-We are preparing a GitHub-hosted Windows build workflow that uploads unsigned
-artifacts with source/run provenance. Once the workflow has passed publicly, we
-will provide its run URL. Signing integration and manual release approval will be
+Our GitHub-hosted Windows build workflow uploads unsigned artifacts with source/run
+provenance, and its first public run has passed. Signing integration and manual release approval will be
 configured according to your review requirements; we do not currently claim that
 the project is enrolled or that existing installers have a Foundation signature.
+
+## Public Project History
+
+The repository has been public since 2025-07-23 and has historical Windows
+installer releases, including V2.0, V3.0 and v4.2.2. This is maintenance/release
+history, not proof of any particular number of active users or a guarantee that
+the Foundation's reputation requirement is satisfied.
+
+- Releases: https://github.com/Mengxun326/AUST-WIFI/releases
+- Current stable release: https://github.com/Mengxun326/AUST-WIFI/releases/tag/v4.2.2
+- Bootstrap native build: https://github.com/Mengxun326/AUST-WIFI/actions/runs/47490969916
+  (successful, 53 core assertions; predates the additional bundled MIT file).
+- The two extra local assertions use an ignored historical signed-manifest fixture;
+  do not report them as GitHub CI results. Additional package-notice validation is
+  being built in a follow-up revision.
 
 ## After Approval
 
