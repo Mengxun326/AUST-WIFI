@@ -39,7 +39,9 @@ Do not send private signing keys, campus credentials or identity documents here.
 
 ## Project Fields
 
-These are draft values to adapt to the actual form, not verified form-field labels.
+These are project reference values. For verified form-field labels and individual
+entries, see [the Chinese form guide](SIGNPATH_FORM_ZH.md), read from the official
+form on 2026-12-05 without submitting personal information or accepting terms.
 
 | Item | Value |
 | --- | --- |
@@ -85,11 +87,16 @@ the Foundation's reputation requirement is satisfied.
 
 - Releases: https://github.com/Mengxun326/AUST-WIFI/releases
 - Current stable release: https://github.com/Mengxun326/AUST-WIFI/releases/tag/v4.2.2
-- Bootstrap native build: https://github.com/Mengxun326/AUST-WIFI/actions/runs/47490969916
-  (successful, 53 core assertions; predates the additional bundled MIT file).
+- Reviewed native build: https://github.com/Mengxun326/AUST-WIFI/actions/runs/47492079795
+  (successful, source commit `099746fe53d1ecdcad1d008fc2125ba876dd0d91`,
+  53 core assertions, packaged project MIT file and successful unsigned artifact upload).
 - The two extra local assertions use an ignored historical signed-manifest fixture;
-  do not report them as GitHub CI results. Additional package-notice validation is
-  being built in a follow-up revision.
+  do not report them as GitHub CI results.
+
+Before form submission, confirm MFA and branch protection yourself. The initial
+API check found `main` unprotected and did not expose a confirmable MFA status.
+Public unsigned build artifacts expire after 14 days; retain the run URL, and
+produce a new reviewed build if signing enrollment needs a fresh artifact.
 
 ## After Approval
 
